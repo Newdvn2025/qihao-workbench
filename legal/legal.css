@@ -1,0 +1,8 @@
+html { color-scheme: dark; background: #131218; color: #f5f1fa; }
+body { margin: 0; font: 16px/1.75 system-ui, sans-serif; }
+main { width: min(42rem, calc(100% - 40px)); margin: clamp(28px, 8vw, 88px) auto; }
+header { margin-bottom: 28px; border-bottom: 1px solid #373543; }
+h1 { margin-bottom: 20px; line-height: 1.2; }
+h2 { margin-top: 24px; font-size: 18px; }
+p { color: #cec8dc; overflow-wrap: anywhere; }
+a { color: #d6bafb; text-underline-offset: 4px; }
