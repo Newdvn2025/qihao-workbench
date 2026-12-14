@@ -93,7 +93,11 @@ export async function detectWorkBuddyStatus(): Promise<WorkBuddyStatus> {
 }
 
 function normalizeUrl(url: string): string {
-  return url.trim().replace(/\/+$/, '')
+  return url
+    .trim()
+    .replace(/\/chat\/completions\/?$/i, '')
+    .replace(/\/models\/?$/i, '')
+    .replace(/\/+$/, '')
 }
 
 export async function fetchAvailableModels(

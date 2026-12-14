@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Eye, EyeOff, Plug, RefreshCw, Sparkles, X } from 'lucide-react'
 import {
   PROVIDER_PRESETS,
@@ -30,6 +30,16 @@ export function SettingsModal({
   const [loadingModels, setLoadingModels] = useState(false)
   const [testing, setTesting] = useState(false)
   const [statusMsg, setStatusMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
+
+  useEffect(() => {
+    if (open) {
+      setDraft(config)
+      setStatusMsg(null)
+      if (workbuddy.detectedModels.length > 0) {
+        setModels(workbuddy.detectedModels)
+      }
+    }
+  }, [open, config, workbuddy.detectedModels])
 
   if (!open) return null
 

@@ -5,6 +5,17 @@ import { fileURLToPath } from 'node:url'
 import { handleApiRequest } from './proxy-handler.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+// Auto-load local .env if present (Node 20.12+ / 22+ built-in)
+const envPath = path.join(__dirname, '.env')
+if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
+  try {
+    process.loadEnvFile(envPath)
+  } catch {
+    // ignore malformed .env
+  }
+}
+
 const DIST_DIR = path.join(__dirname, 'dist')
 const HOST = process.env.HOST || '127.0.0.1'
 const PORT = Number(process.env.PORT || 4173)
