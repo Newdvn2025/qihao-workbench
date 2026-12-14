@@ -1,3 +1,5 @@
+![起号工作台封面](./assets/cover.jpg)
+
 # 起号工作台 (Qihao Workbench)
 
 > 轻量开源、无需注册登录、自带 API Key（BYOK）与 WorkBuddy 本地反代适配的自媒体选题与创作工作台。
