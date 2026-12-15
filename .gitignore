@@ -4,3 +4,6 @@ dist/
 .env.local
 .DS_Store
 *.log
+.workbuddy/
+小红书封面整理/
+小红书笔记清单.xlsx
